@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Música pra Casar | Aline Pascoal e músicos</title>
+<meta name="description" content="Aline Pascoal e músicos: música ao vivo para casamentos, da cerimônia à festa.">
+<meta name="theme-color" content="#EC6242">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --laranja: #EC6242;
+  --laranja-escuro: #D24E30;
+  --texto: #252525;
+  /* diagonal (desktop): onde o painel branco corta no topo e na base */
+  --topo: 68%;
+  --base: 36%;
+  --faixa: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Source Sans 3', 'Myriad Pro', system-ui, sans-serif;
+  color: var(--texto);
+  background: #fff;
+  overflow-x: hidden;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- Foto ---------- */
+.foto {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  left: calc(var(--base) - 2%);
+  overflow: hidden;
+  animation: revelaFoto 1.2s cubic-bezier(.65,0,.25,1) both;
+}
+.foto img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 60% 30%;
+  display: block;
+  transform: scale(1.12);
+  animation: entraFoto 1.6s cubic-bezier(.2,.7,.2,1) both, respira 18s ease-in-out 1.6s infinite alternate;
+  will-change: transform;
+}
+/* reflexo de luz que passa devagar pela foto */
+.foto .brilho {
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.18) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: brilho 9s ease-in-out 2.5s infinite;
+  mix-blend-mode: screen;
+}
+
+/* ---------- Diagonal ---------- */
+.painel, .faixa {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+/* o painel branco fica parado; quem se mexe é a foto (revelada) e a faixa (desenhada) */
+.painel {
+  background: #fff;
+  clip-path: polygon(0 0, var(--topo) 0, var(--base) 100%, 0 100%);
+}
+.faixa {
+  background: var(--laranja);
+  clip-path: polygon(0 0, calc(var(--topo) + var(--faixa)) 0, calc(var(--base) + var(--faixa)) 100%, 0 100%);
+  animation: desenhaFaixa 1.1s cubic-bezier(.65,0,.25,1) .7s both;
+}
+
+/* ---------- Notas ---------- */
+.notas { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.nota {
+  position: absolute;
+  bottom: -40px;
+  fill: var(--laranja);
+  opacity: 0;
+  animation: sobe linear forwards;
+}
+
+/* ---------- Conteúdo ---------- */
+.conteudo {
+  position: relative;
+  z-index: 2;
+  margin-left: 7.4vw;
+  width: min(650px, 38vw);
+  padding: 48px 0;
+}
+.logo img { width: 100%; height: auto; display: block; }
+.logo { margin-bottom: clamp(32px, 5vh, 60px); }
+
+.conteudo p {
+  font-size: clamp(17px, 1.15vw, 22px);
+  line-height: 1.22;
+  margin-bottom: 1.2em;
+}
+.conteudo p:last-of-type { margin-bottom: 0; }
+
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(32px, 4.5vh, 52px);
+  padding: 14px 24px;
+  background: var(--laranja);
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px -10px rgba(236, 98, 66, .8);
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+.botao svg { width: 20px; height: 20px; fill: #fff; transition: transform .3s; }
+.botao::after { /* reflexo que passa no botão */
+  content: '';
+  position: absolute; top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: skewX(-20deg);
+  animation: reflexo 4.5s ease-in-out 2.4s infinite;
+}
+.botao:hover, .botao:focus-visible {
+  background: var(--laranja-escuro);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(236, 98, 66, .9);
+}
+.botao:hover svg { transform: rotate(-12deg) scale(1.15); }
+.botao:focus-visible, .redes a:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+
+.redes { display: flex; gap: 10px; margin-top: clamp(36px, 9vh, 100px); }
+.redes a {
+  display: grid; place-items: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  transition: transform .25s, background .25s;
+}
+.redes svg { width: 31px; height: 31px; fill: none; stroke: var(--laranja); stroke-width: 1.8; stroke-linejoin: round; transition: stroke .25s; }
+.redes svg .cheio { fill: var(--laranja); stroke: none; transition: fill .25s; }
+.redes a:hover { transform: translateY(-3px); background: var(--laranja); }
+.redes a:hover svg { stroke: #fff; width: 24px; height: 24px; }
+.redes a:hover svg .cheio { fill: #fff; }
+
+.credito { position: absolute; right: 20px; bottom: 18px; z-index: 2; opacity: .8; }
+
+/* entrada em sequência */
+.anima { animation: entraTexto .9s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; }
+
+/* ---------- Animações ---------- */
+/* foto aparece da direita pra esquerda até chegar na diagonal */
+@keyframes revelaFoto { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes entraFoto { from { transform: scale(1.3); } to { transform: scale(1.12); } }
+/* faixa laranja se desenha de cima pra baixo, seguindo a diagonal */
+@keyframes desenhaFaixa {
+  from { clip-path: polygon(0 0, calc(var(--topo) + var(--faixa)) 0, calc(var(--topo) + var(--faixa)) 0, 0 0); }
+  to   { clip-path: polygon(0 0, calc(var(--topo) + var(--faixa)) 0, calc(var(--base) + var(--faixa)) 100%, 0 100%); }
+}
+@keyframes respira { from { transform: scale(1.12) translate(0, 0); } to { transform: scale(1.2) translate(-1.5%, -1%); } }
+@keyframes brilho { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
+@keyframes entraTexto { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes reflexo { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+@keyframes sobe {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(var(--r0)); }
+  15%  { opacity: var(--o); }
+  80%  { opacity: var(--o); }
+  100% { opacity: 0; transform: translate(var(--dx), calc(-100vh - 80px)) rotate(var(--r1)); }
+}
+
+/* ---------- Telas médias ---------- */
+@media (max-width: 1279px) {
+  :root { --topo: 72%; --base: 42%; }
+  .conteudo { width: min(560px, 40vw); margin-left: 6vw; }
+}
+
+/* ---------- Celular e tablet: texto em cima, foto embaixo ---------- */
+@media (max-width: 999px) {
+  /* texto em cima e foto embaixo (no HTML a foto vem antes, por causa do desktop) */
+  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .conteudo { order: 1; }
+  .foto { order: 2; }
+  .conteudo {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 56px 28px 0;
+  }
+  .logo { width: min(100%, 460px); margin-bottom: 32px; }
+  .conteudo p { font-size: 18px; }
+  .botao { font-size: 18px; margin-top: 28px; }
+  .redes { margin-top: 28px; }
+
+  .painel, .faixa { display: none; }
+  .foto {
+    position: relative;
+    left: auto;
+    margin-top: 24px;
+    aspect-ratio: 1080 / 1205;
+    max-height: 120vh;
+  }
+  /* faixa laranja inclinada no topo da foto, como no layout */
+  .foto::before, .foto::after {
+    content: '';
+    position: absolute; left: 0; right: 0; top: -1px;
+    height: 16vw;
+    z-index: 1;
+  }
+  /* branco parado; a faixa laranja se desenha da esquerda pra direita */
+  .foto::before { background: var(--laranja); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 13%);
+                  animation: desenhaFaixaMobile 1.1s cubic-bezier(.65,0,.25,1) .5s both; }
+  .foto::after  { background: #fff;          clip-path: polygon(0 0, 100% 0, 100% 87%, 0 0); }
+  .foto { animation: aparece 1.2s ease both; }
+  .foto img { object-position: 50% 0; }
+  .notas .nota { bottom: auto; }
+  .credito { right: 16px; bottom: 16px; }
+}
+@keyframes desenhaFaixaMobile {
+  from { clip-path: polygon(0 0, 0 0, 0 13%, 0 13%); }
+  to   { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 13%); }
+}
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+
+/* quem pediu menos movimento no sistema não vê animação */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .notas { display: none; }
+}
+
+/* ---------- Fotos que se alternam ---------- */
+.foto picture { display: block; width: 100%; height: 100%; }
+.foto .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
+.foto .slide.ativa { opacity: 1; }
+.foto .s1 { object-position: 54% 38%; }
+.foto .s2 { object-position: 50% 40%; }
+@media (max-width: 999px) { .foto .s1 { object-position: 52% 20%; } .foto .s2 { object-position: 46% 25%; } }
+/* ---------- Música de fundo: Aline cantando ---------- */
+.espera .hero, .espera .hero *, .espera .hero *::before, .espera .hero *::after { animation-play-state: paused !important; }
+.boasvindas { position: fixed; inset: 0; z-index: 20; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 32px; text-align: center; transition: opacity .8s ease, visibility .8s; }
+.boasvindas.sai { opacity: 0; visibility: hidden; }
+.boasvindas img { width: min(360px, 76vw); height: auto; }
+.boasvindas p { font-size: 20px; line-height: 1.3; max-width: 26ch; }
+.boasvindas .botao { margin-top: 0; cursor: pointer; border: 0; font-family: inherit; }
+.boasvindas .sem { background: none; border: 0; font: inherit; font-size: 16px; color: #6b6b6b; text-decoration: underline; min-height: 44px; cursor: pointer; }
+.tocando { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 10; display: none; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; background: #fff; border-radius: 999px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.35); max-width: calc(100vw - 32px); }
+.tocando.mostra { display: flex; }
+.tocando .cor { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--laranja); display: grid; place-items: center; }
+.tocando .cor svg { width: 20px; height: 20px; fill: #fff; }
+.tocando.on .cor svg { animation: bate 1.4s ease-in-out infinite; }
+.tocando:not(.on) .cor { background: #9a9a9a; }
+.tocando .txt { line-height: 1.15; min-width: 0; }
+.tocando .txt small { display: block; font-size: 12px; color: #6b6b6b; }
+.tocando .txt b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+.tocando button { width: 44px; height: 44px; flex: none; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+.tocando button svg { width: 18px; height: 18px; fill: var(--texto); }
+.tocando button:focus-visible, .boasvindas button:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+.tocando .pa { display: none; } .tocando.on .pa { display: block; } .tocando.on .pl { display: none; }
+/* no computador o botão da música fica no canto direito, sobre a foto, longe dos ícones e do contato */
+@media (min-width: 1000px) { .tocando { left: auto; right: 64px; bottom: 22px; } }
+@keyframes bate { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.2); } 28% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .boasvindas, .tocando .cor svg { animation: none !important; transition: none !important; } }
+
+/* ---------- Botão Ver portfólio ---------- */
+.botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: clamp(32px, 4.5vh, 52px); }
+.botoes .botao { margin-top: 0; }
+.botao.contorno { background: #fff !important; color: var(--laranja) !important; box-shadow: inset 0 0 0 2px var(--laranja) !important; }
+.botao.contorno svg { fill: var(--laranja) !important; }
+.botao.contorno:hover, .botao.contorno:focus-visible { background: var(--laranja) !important; color: #fff !important; }
+.botao.contorno:hover svg, .botao.contorno:focus-visible svg { fill: #fff !important; }
+@media (max-width: 999px) { .botoes { margin-top: 28px; } }
+</style>
+</head>
+<body class="espera">
+
+<div class="boasvindas" id="boasvindas" role="dialog" aria-label="Boas-vindas">
+  <img src="assets/logo-musica-pra-casar.png" alt="Música pra Casar">
+  <p>Aperte o play e conheça a Música pra Casar ouvindo a voz da Aline.</p>
+  <button type="button" class="botao" id="entrar">Entrar com música
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17V7.5l6 1.8V5z"/></svg></button>
+  <button type="button" class="sem" id="entrarSem">Entrar sem som</button>
+</div>
+<div class="tocando" id="tocando">
+  <span class="cor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+  <span class="txt"><small>Aline Pascoal canta</small><b id="titulo"></b></span>
+  <button type="button" id="tocaPausa" aria-label="Pausar ou tocar"><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+  <button type="button" id="proxima" aria-label="Próxima música"><svg viewBox="0 0 24 24"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg></button>
+</div>
+<audio id="som" preload="auto"></audio>
+
+<main class="hero">
+  <!-- Foto -->
+  <div class="foto" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 999px)" srcset="assets/aline-mobile.jpg">
+      <img src="assets/aline-desktop.jpg" alt="">
+    </picture>
+    <img class="slide s1" src="assets/aline-vestido-azul.jpg" alt="">
+    <div class="brilho"></div>
+  </div>
+
+  <!-- Faixa laranja e painel branco em diagonal -->
+  <div class="faixa" aria-hidden="true"></div>
+  <div class="painel" aria-hidden="true"></div>
+
+  <!-- Notas musicais flutuando -->
+  <div class="notas" aria-hidden="true"></div>
+
+  <!-- Conteúdo -->
+  <section class="conteudo">
+    <h1 class="logo anima" style="--d:.55s">
+      <img src="assets/logo-musica-pra-casar.png" alt="Música pra Casar" width="653" height="199">
+    </h1>
+
+    <p class="anima" style="--d:.8s">
+      Com uma voz que encanta e um repertório que emociona, <strong>Aline Pascoal e músicos</strong>
+      trazem a beleza e a harmonia que o seu casamento merece.
+    </p>
+    <p class="anima" style="--d:.95s">
+      Da cerimônia à festa, cada momento será inesquecível com músicas perfeitamente escolhidas
+      para celebrar seu casamento.
+    </p>
+
+    <div class="botoes">
+    <a class="botao anima" style="--d:1.1s" data-contato href="https://www.instagram.com/musicapracasarmg" target="_blank" rel="noopener">
+      Entrar em contato
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.3 1.2 4.4 3.2 5.8-.2 1.5-.9 2.9-1.9 4 2.2-.1 4.2-.9 5.6-2.1 1 .2 2 .3 3.1.3 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+    </a>
+    <a class="botao contorno anima" style="--d:1.18s" href="portfolio/">
+      Ver portfólio
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+    </a>
+    </div>
+
+    <nav class="redes anima" style="--d:1.25s" aria-label="Redes sociais">
+      <a href="https://www.instagram.com/musicapracasarmg" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="cheio"/></svg>
+      </a>
+      <a data-contato href="https://www.instagram.com/musicapracasarmg" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.6 8.6 0 1 1 8 19.3z"/><path class="cheio" d="M9 7.6c.3-.3.7-.3.9 0l1 1.7c.2.3.1.6-.1.9l-.6.6c.5 1.2 1.5 2.2 2.8 2.8l.6-.6c.3-.2.6-.3.9-.1l1.7 1c.3.2.3.6 0 .9l-.6.7c-.6.6-1.5.7-2.3.4-2.5-1-4.4-2.9-5.4-5.4-.3-.8-.2-1.7.4-2.3z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@musicapracasarmg" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="cheio" d="M10 9.2v5.6l4.8-2.8z"/></svg>
+      </a>
+    </nav>
+  </section>
+
+  <img class="credito" src="assets/credito-haja-ideias.png" alt="" width="23" height="30">
+</main>
+
+<script>
+  // Número do WhatsApp da Aline, só dígitos com DDI e DDD. Enquanto estiver vazio,
+  // o botão e o ícone do WhatsApp levam pro Instagram.
+  const WHATSAPP = '5531996282881';
+  const MENSAGEM = 'Olá! Vim pelo site e quero saber sobre música para o meu casamento.';
+</script>
+<script>
+(function () {
+  // Links de contato: WhatsApp quando tiver número, senão ficam no Instagram.
+  if (typeof WHATSAPP === 'string' && WHATSAPP.replace(/\D/g, '')) {
+    var url = 'https://wa.me/' + WHATSAPP.replace(/\D/g, '') + '?text=' + encodeURIComponent(MENSAGEM);
+    document.querySelectorAll('[data-contato]').forEach(function (a) { a.href = url; });
+  }
+
+  // Notas musicais subindo devagar pela área branca.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var caixa = document.querySelector('.notas');
+  var desenhos = [
+    // colcheia
+    '<path d="M9 3v11.3A3.5 3.5 0 1 0 11 17V7.5l6 1.8V5z"/>',
+    // duas colcheias ligadas
+    '<path d="M8 4.5v10.8A3 3 0 1 0 10 18V8.6l9-2.4v7.1A3 3 0 1 0 21 16V2z"/>',
+    // semínima
+    '<path d="M13 2v13.3A3.5 3.5 0 1 0 15 18V2z"/>',
+    // coração pequeno, a marca
+    '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
+  ];
+
+  function criaNota() {
+    if (document.hidden) return;
+    var celular = window.innerWidth < 1000;
+    var tam = 14 + Math.random() * 18;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'nota');
+    svg.setAttribute('width', tam);
+    svg.setAttribute('height', tam);
+    svg.innerHTML = desenhos[Math.random() < .15 ? 3 : Math.floor(Math.random() * 3)];
+
+    var largura = celular ? 100 : 55; // no desktop, só do lado do texto
+    svg.style.left = (2 + Math.random() * largura) + '%';
+    if (celular) svg.style.top = (40 + Math.random() * 50) + 'vh';
+    var dur = 9 + Math.random() * 8;
+    svg.style.animationDuration = dur + 's';
+    svg.style.setProperty('--o', (.12 + Math.random() * .22).toFixed(2));
+    svg.style.setProperty('--dx', ((Math.random() - .5) * 140).toFixed(0) + 'px');
+    svg.style.setProperty('--r0', ((Math.random() - .5) * 30).toFixed(0) + 'deg');
+    svg.style.setProperty('--r1', ((Math.random() - .5) * 70).toFixed(0) + 'deg');
+
+    caixa.appendChild(svg);
+    setTimeout(function () { svg.remove(); }, dur * 1000 + 200);
+  }
+
+  setTimeout(function () {
+    for (var i = 0; i < 4; i++) setTimeout(criaNota, i * 500);
+    setInterval(criaNota, 1300);
+  }, 1200);
+})();
+
+</script>
+<script>
+(function () {
+  var lista = [
+{t:'Can’t Help Falling in Love',s:"audio/cant-help-falling-in-love.m4a"},
+{t:'Pra Sempre',s:"audio/pra-sempre.m4a"},
+{t:'Como É Grande o Meu Amor',s:"audio/como-e-grande-o-meu-amor.m4a"},
+{t:'Aconchego',s:"audio/aconchego.m4a"},
+{t:'Faltando um Pedaço',s:"audio/faltando-um-pedaco.m4a"},
+{t:'És o Sentido',s:"audio/es-o-sentido.m4a"},
+{t:'Ave Maria (Schubert)',s:"audio/ave-maria-schubert.m4a"},
+{t:'Ave Maria (Gounod)',s:"audio/ave-maria-gounod.m4a"}
+  ];
+  // converte cada áudio embutido em blob, que toca melhor no iPhone e no Android
+  lista.forEach(function (m) {
+    if (m.s.indexOf('data:') !== 0) return;
+    try { var b = atob(m.s.split(',')[1]), n = b.length, u = new Uint8Array(n); for (var i = 0; i < n; i++) u[i] = b.charCodeAt(i);
+      m.s = URL.createObjectURL(new Blob([u], { type: 'audio/mp4' })); } catch (e) {}
+  });
+  var som = document.getElementById('som'), barra = document.getElementById('tocando'), titulo = document.getElementById('titulo');
+  var tela = document.getElementById('boasvindas'), atual = 0;
+  // fotos que se alternam a cada 6 segundos
+  var slides = [].slice.call(document.querySelectorAll('.foto .slide')), f = 0;
+  function trocaFoto() { f = (f + 1) % (slides.length + 1); slides.forEach(function (s, i) { s.classList.toggle('ativa', i === f - 1); }); }
+  var fotosLigadas = false;
+  function ligaFotos() { if (!fotosLigadas) { fotosLigadas = true; setInterval(trocaFoto, 6000); } }
+  function mostra(on) { barra.classList.toggle('on', on); }
+  function carrega(i) { atual = (i + lista.length) % lista.length; som.src = lista[atual].s; titulo.textContent = lista[atual].t; }
+  function toca() { var p = som.play(); mostra(true); if (p && p.catch) p.catch(function () { mostra(false); }); }
+  function entra(comSom) {
+    tela.classList.add('sai'); document.body.classList.remove('espera');
+    barra.classList.add('mostra'); carrega(0); ligaFotos();
+    if (comSom) toca(); else mostra(false);
+  }
+  document.getElementById('entrar').addEventListener('click', function () { entra(true); });
+  document.getElementById('entrarSem').addEventListener('click', function () { entra(false); });
+  document.getElementById('tocaPausa').addEventListener('click', function () { if (som.paused) toca(); else { som.pause(); mostra(false); } });
+  document.getElementById('proxima').addEventListener('click', function () { carrega(atual + 1); toca(); });
+  som.addEventListener('ended', function () { carrega(atual + 1); toca(); });
+  som.addEventListener('pause', function () { if (!som.ended) mostra(false); });
+  som.addEventListener('play', function () { mostra(true); });
+})();
+</script>
+</body>
+</html>

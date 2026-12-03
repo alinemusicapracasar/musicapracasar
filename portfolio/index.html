@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aline Pascoal · Música pra Casar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Sora:wght@300;600;700&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* VOICE: terno, elegante, com ar. IDEA: o folheto da cerimônia — a ordem das músicas como um programa de casamento.
+   PICTURE: o coração da logo, desenhado em linha grande, se traçando. COLOUR and TYPE: coral da marca em campo cheio, branco e tinta quente; Sora (geométrica como a logo) + Manrope.
+   LAYOUT: faixa coral com logo, título e coração; repertório; vídeos verticais em coluna (grade no computador); fechamento coral. */
+:root{--bg:#ffffff;--ink:#2b1a15;--soft:#7c6259;--line:#f1dcd4;--coral:#ec6245;--tint:#fff4f0;--coralInk:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1210;--ink:#f6ebe6;--soft:#bfa79e;--line:#3a2722;--coral:#c9503a;--tint:#241815}}
+:root[data-theme=light]{--bg:#ffffff;--ink:#2b1a15;--soft:#7c6259;--line:#f1dcd4;--coral:#ec6245;--tint:#fff4f0}:root[data-theme=dark]{--bg:#1a1210;--ink:#f6ebe6;--soft:#bfa79e;--line:#3a2722;--coral:#c9503a;--tint:#241815}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Manrope",-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Sora","Manrope",sans-serif;text-wrap:balance;margin:0}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.home{display:inline-block;color:#fff}</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+
+<style>
+.hero{background:var(--coral);color:#fff;padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:56px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:90px;background:radial-gradient(60% 100% at 50% 100%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%);pointer-events:none}
+.hero .logo{width:260px;max-width:66vw;width:min(280px,66vw);height:auto;display:block;color:#fff}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:40px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.hero h1{font-size:clamp(40px,6.4vw,64px);line-height:1.02;letter-spacing:-.01em}
+.hero h1 i{font-weight:400}
+.lede{font-size:17px;max-width:42ch;margin:20px 0 28px;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.solid{background:#fff;color:#b8442c}
+.outline{border:1.5px solid rgba(255,255,255,.8);color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px;font-size:14px;opacity:.92}
+.facts b{font-family:"Sora",sans-serif;font-weight:700}
+.photo{position:relative;justify-self:center;width:100%;max-width:400px;width:min(100%,400px);padding:14px}
+.photo:before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border:1.5px solid rgba(255,255,255,.7);border-radius:999px 999px 28px 28px}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:999px 999px 18px 18px;box-shadow:0 30px 60px -30px rgba(60,15,5,.6)}
+.photo .heart{position:absolute;left:-34px;bottom:-30px;width:150px;overflow:visible;filter:drop-shadow(0 6px 14px rgba(60,15,5,.25))}
+.heart path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linejoin:round}
+.heart .trace{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.4s ease-out .4s infinite alternate}
+.heart .ghost{stroke:rgba(255,255,255,.25)}
+.credit{position:absolute;right:20px;bottom:22px;font-size:11px;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+@keyframes draw{0%{stroke-dashoffset:1400}70%,100%{stroke-dashoffset:0}}
+@media (max-width:720px){.hero-grid{grid-template-columns:1fr}.photo{order:-1;width:82%;max-width:330px;width:min(82%,330px)}.photo .heart{width:110px;left:-26px;bottom:-24px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <a class="home" href="../" aria-label="Voltar para a página inicial"><svg class="logo" viewBox="22 182 781 244" role="img" aria-label="música pra casar"><path fill="currentColor" d="M 394.605469 258.0625 L 394.605469 309.632812 L 378.097656 309.632812 L 378.097656 261.570312 C 378.097656 249.589844 373.277344 243.308594 362.171875 243.308594 C 349.171875 243.308594 342.449219 253.386719 342.449219 267.996094 L 342.597656 309.632812 L 325.941406 309.632812 L 325.941406 261.570312 C 325.941406 249.589844 321.121094 243.308594 310.019531 243.308594 C 297.015625 243.308594 290.441406 253.386719 290.441406 267.996094 L 290.441406 309.632812 L 273.933594 309.632812 L 273.933594 229.28125 L 290.441406 229.28125 L 290.441406 242.140625 C 295.992188 232.933594 303.882812 227.527344 315.421875 227.527344 C 327.695312 227.527344 336.316406 233.519531 340.257812 244.332031 C 345.664062 233.957031 354.722656 227.527344 367.433594 227.527344 C 384.378906 227.527344 394.605469 238.925781 394.605469 258.0625 "/><path fill="currentColor" d="M 438.714844 218.324219 L 431.265625 210.726562 L 455.078125 186.914062 L 465.011719 196.851562 Z M 484.148438 229.28125 L 484.148438 309.632812 L 467.640625 309.632812 L 467.640625 296.339844 C 461.941406 305.542969 453.324219 311.386719 440.90625 311.386719 C 423.082031 311.386719 412.417969 299.554688 412.417969 279.976562 L 412.417969 229.28125 L 428.925781 229.28125 L 428.925781 276.617188 C 428.925781 289.035156 434.1875 295.609375 446.167969 295.609375 C 459.898438 295.609375 467.640625 286.40625 467.640625 270.917969 L 467.640625 229.28125 Z M 484.148438 229.28125 "/><path fill="currentColor" d="M 499.191406 283.777344 L 515.992188 283.777344 C 518.476562 292.6875 525.050781 296.777344 538.929688 296.777344 C 549.59375 296.777344 556.167969 293.566406 556.167969 287.574219 C 556.167969 280.851562 548.570312 279.832031 535.132812 276.617188 C 512.628906 271.066406 503.132812 266.535156 503.132812 253.097656 C 503.132812 236.878906 516.867188 227.527344 537.03125 227.527344 C 557.628906 227.527344 569.171875 237.316406 572.09375 251.925781 L 555.4375 251.925781 C 553.101562 245.351562 546.964844 242.140625 536.738281 242.140625 C 526.074219 242.140625 519.789062 245.792969 519.789062 251.34375 C 519.789062 256.457031 524.757812 257.769531 538.78125 261.132812 C 560.550781 266.246094 573.113281 270.042969 573.113281 285.675781 C 573.113281 302.914062 557.628906 311.386719 538.636719 311.386719 C 517.453125 311.386719 502.257812 301.160156 499.191406 283.777344 "/><path fill="currentColor" d="M 588.449219 229.28125 L 604.957031 229.28125 L 604.957031 309.632812 L 588.449219 309.632812 Z M 607.441406 203.132812 C 607.441406 209.121094 602.910156 213.503906 596.628906 213.503906 C 590.640625 213.503906 585.964844 209.121094 585.964844 203.132812 C 585.964844 197.289062 590.640625 193.050781 596.628906 193.050781 C 602.910156 193.050781 607.441406 197.289062 607.441406 203.132812 "/><path fill="currentColor" d="M 621.464844 269.457031 C 621.464844 245.5 639.289062 227.527344 663.246094 227.527344 C 682.238281 227.527344 699.039062 239.070312 702.691406 258.503906 L 685.597656 258.503906 C 682.53125 248.421875 673.617188 242.867188 663.246094 242.867188 C 648.34375 242.867188 638.117188 253.972656 638.117188 269.457031 C 638.117188 285.089844 648.636719 296.046875 663.101562 296.046875 C 673.617188 296.046875 682.53125 290.203125 685.597656 280.269531 L 702.691406 280.269531 C 698.890625 300.140625 681.945312 311.386719 663.101562 311.386719 C 639.289062 311.386719 621.464844 293.417969 621.464844 269.457031 "/><path fill="currentColor" d="M 780.550781 269.457031 C 780.550781 254.117188 769.886719 243.308594 755.863281 243.308594 C 741.835938 243.308594 731.902344 254.117188 731.902344 269.457031 C 731.902344 284.945312 741.984375 295.609375 755.863281 295.609375 C 769.886719 295.609375 780.550781 284.945312 780.550781 269.457031 M 796.917969 229.28125 L 796.917969 309.636719 L 780.40625 309.636719 L 780.40625 296.195312 C 774.5625 305.398438 764.921875 311.386719 752.355469 311.386719 C 730.882812 311.386719 715.25 294.003906 715.25 269.457031 C 715.25 244.914062 731.175781 227.527344 752.210938 227.527344 C 764.921875 227.527344 774.5625 233.8125 780.40625 243.015625 L 780.40625 229.28125 Z M 796.917969 229.28125 "/><path fill="currentColor" d="M 325.867188 365.082031 C 325.867188 350.664062 316.648438 340.171875 303.078125 340.171875 C 289.617188 340.171875 279.332031 350.664062 279.332031 365.082031 C 279.332031 379.605469 289.617188 389.992188 303.078125 389.992188 C 316.542969 389.992188 325.867188 379.5 325.867188 365.082031 M 331.488281 365.082031 C 331.488281 382.574219 320.144531 395.398438 303.925781 395.398438 C 292.902344 395.398438 283.996094 389.359375 279.4375 380.242188 L 279.4375 420.738281 L 273.820312 420.738281 L 273.820312 335.929688 L 279.4375 335.929688 L 279.4375 349.925781 C 283.996094 340.808594 292.902344 334.765625 303.925781 334.765625 C 320.144531 334.765625 331.488281 347.589844 331.488281 365.082031 "/><path fill="currentColor" d="M 377.609375 335.082031 L 377.609375 340.699219 C 376.652344 340.59375 375.277344 340.488281 373.898438 340.488281 C 360.4375 340.488281 351.746094 350.347656 351.746094 365.929688 L 351.746094 394.234375 L 346.125 394.234375 L 346.125 335.929688 L 351.746094 335.929688 L 351.746094 350.453125 C 355.136719 341.335938 362.453125 334.765625 373.792969 334.765625 C 375.277344 334.765625 376.652344 334.871094 377.609375 335.082031 "/><path fill="currentColor" d="M 437.828125 365.082031 C 437.828125 350.664062 427.546875 340.171875 414.082031 340.171875 C 400.617188 340.171875 391.292969 350.664062 391.292969 365.082031 C 391.292969 379.5 400.617188 389.992188 414.082031 389.992188 C 427.546875 389.992188 437.828125 379.605469 437.828125 365.082031 M 443.339844 335.929688 L 443.339844 394.234375 L 437.722656 394.234375 L 437.722656 380.347656 C 433.164062 389.359375 424.363281 395.398438 413.339844 395.398438 C 397.015625 395.398438 385.671875 382.574219 385.671875 365.082031 C 385.671875 347.589844 397.121094 334.765625 413.234375 334.765625 C 424.363281 334.765625 433.164062 340.808594 437.722656 349.925781 L 437.722656 335.929688 Z M 443.339844 335.929688 "/><path fill="currentColor" d="M 489.78125 365.082031 C 489.78125 347.589844 502.929688 334.765625 519.78125 334.765625 C 532.925781 334.765625 544.058594 342.714844 547.660156 355.328125 L 541.726562 355.328125 C 538.652344 346.210938 530.171875 340.066406 519.78125 340.066406 C 506.003906 340.066406 495.402344 350.664062 495.402344 365.082031 C 495.402344 379.5 506.003906 390.101562 519.675781 390.101562 C 530.171875 390.101562 538.652344 383.847656 541.726562 374.835938 L 547.660156 374.835938 C 544.058594 387.449219 532.820312 395.398438 519.675781 395.398438 C 502.929688 395.398438 489.78125 382.574219 489.78125 365.082031 "/><path fill="currentColor" d="M 610.640625 365.082031 C 610.640625 350.664062 600.359375 340.171875 586.894531 340.171875 C 573.429688 340.171875 564.101562 350.664062 564.101562 365.082031 C 564.101562 379.5 573.429688 389.992188 586.894531 389.992188 C 600.359375 389.992188 610.640625 379.605469 610.640625 365.082031 M 616.152344 335.929688 L 616.152344 394.234375 L 610.535156 394.234375 L 610.535156 380.347656 C 605.976562 389.359375 597.175781 395.398438 586.148438 395.398438 C 569.828125 395.398438 558.484375 382.574219 558.484375 365.082031 C 558.484375 347.589844 569.933594 334.765625 586.046875 334.765625 C 597.175781 334.765625 605.976562 340.808594 610.535156 349.925781 L 610.535156 335.929688 Z M 616.152344 335.929688 "/><path fill="currentColor" d="M 628.882812 376 L 634.605469 376 C 637.257812 385.859375 644.886719 389.992188 656.546875 389.992188 C 666.195312 389.992188 674.148438 386.175781 674.148438 378.648438 C 674.148438 371.65625 667.042969 370.382812 655.066406 367.308594 C 638.3125 363.070312 632.058594 360.3125 632.058594 351.621094 C 632.058594 340.808594 641.816406 334.765625 654.640625 334.765625 C 667.257812 334.765625 676.371094 340.59375 678.914062 350.878906 L 673.191406 350.878906 C 670.539062 343.5625 663.546875 340.167969 654.746094 340.167969 C 644.785156 340.167969 637.679688 344.410156 637.679688 351.195312 C 637.679688 357.238281 643.191406 358.617188 656.867188 362.113281 C 671.707031 365.929688 679.871094 368.15625 679.871094 378.226562 C 679.871094 389.78125 669.164062 395.402344 656.65625 395.402344 C 641.601562 395.402344 631.316406 388.402344 628.882812 376 "/><path fill="currentColor" d="M 742.527344 365.082031 C 742.527344 350.664062 732.242188 340.171875 718.78125 340.171875 C 705.316406 340.171875 695.988281 350.664062 695.988281 365.082031 C 695.988281 379.5 705.316406 389.992188 718.78125 389.992188 C 732.242188 389.992188 742.527344 379.605469 742.527344 365.082031 M 748.039062 335.929688 L 748.039062 394.234375 L 742.417969 394.234375 L 742.417969 380.347656 C 737.859375 389.359375 729.0625 395.398438 718.035156 395.398438 C 701.714844 395.398438 690.371094 382.574219 690.371094 365.082031 C 690.371094 347.589844 701.820312 334.765625 717.933594 334.765625 C 729.0625 334.765625 737.859375 340.808594 742.417969 349.925781 L 742.417969 335.929688 Z M 748.039062 335.929688 "/><path fill="currentColor" d="M 796.917969 335.082031 L 796.917969 340.699219 C 795.960938 340.59375 794.585938 340.488281 793.207031 340.488281 C 779.742188 340.488281 771.050781 350.347656 771.050781 365.929688 L 771.050781 394.234375 L 765.429688 394.234375 L 765.429688 335.929688 L 771.050781 335.929688 L 771.050781 350.453125 C 774.445312 341.335938 781.757812 334.765625 793.101562 334.765625 C 794.585938 334.765625 795.960938 334.871094 796.917969 335.082031 "/><path fill="currentColor" d="M 130.769531 257.984375 L 127.160156 262.667969 C 124.039062 266.714844 121.179688 270.746094 118.65625 274.652344 C 115.308594 279.839844 117.167969 287.046875 120.621094 291.195312 C 122.777344 293.792969 126.472656 295.339844 130.503906 295.339844 L 130.714844 295.332031 L 131.0625 295.339844 L 131.066406 295.339844 C 135.066406 295.339844 138.761719 293.792969 140.917969 291.199219 L 140.917969 291.195312 C 143.996094 287.496094 146.316406 280.878906 142.730469 274.394531 C 140.875 271.046875 138.316406 267.746094 135.605469 264.25 Z M 81.476562 221.808594 C 67.089844 221.808594 53.625 229.203125 45.914062 241.78125 C 36.738281 256.75 37.652344 275.277344 48.246094 288.984375 C 60.089844 304.304688 116.28125 374.203125 130.773438 392.21875 C 145.296875 374.234375 201.601562 304.460938 213.253906 289.027344 C 224.886719 273.617188 225.660156 258.164062 215.617188 241.78125 C 206.679688 227.195312 190 219.585938 173.128906 222.378906 C 162.574219 224.132812 153.929688 229.054688 147.433594 237.007812 C 145.171875 239.773438 142.921875 242.542969 140.675781 245.320312 L 136.28125 250.761719 L 142.535156 258.875 C 145.332031 262.480469 148.226562 266.207031 150.402344 270.148438 C 155.121094 278.671875 154.042969 289.136719 147.664062 296.808594 C 143.804688 301.449219 137.742188 304.113281 131.035156 304.113281 C 130.945312 304.113281 130.855469 304.113281 130.769531 304.109375 C 130.671875 304.113281 130.589844 304.113281 130.503906 304.113281 C 123.796875 304.113281 117.734375 301.449219 113.875 296.804688 C 108.289062 290.089844 105.605469 278.6875 111.289062 269.890625 C 113.941406 265.78125 116.945312 261.550781 120.210938 257.3125 L 125.253906 250.769531 L 120.851562 245.320312 C 118.609375 242.542969 116.359375 239.773438 114.097656 237.007812 C 107.601562 229.054688 98.957031 224.132812 88.402344 222.378906 C 86.082031 221.996094 83.765625 221.808594 81.476562 221.808594 M 130.757812 406.191406 L 127.347656 401.957031 C 126.625 401.058594 54.914062 311.953125 41.304688 294.351562 C 28.460938 277.734375 27.335938 255.296875 38.433594 237.195312 C 49.246094 219.550781 69.429688 210.347656 89.839844 213.726562 C 102.558594 215.839844 113.007812 221.804688 120.894531 231.457031 C 123.160156 234.234375 125.421875 237.019531 127.679688 239.808594 L 130.761719 243.625 L 130.769531 243.613281 L 130.773438 243.621094 L 133.851562 239.808594 C 136.105469 237.019531 138.367188 234.234375 140.636719 231.457031 C 148.523438 221.804688 158.972656 215.839844 171.691406 213.726562 C 192.101562 210.34375 212.28125 219.554688 223.097656 237.195312 C 235.074219 256.734375 234.121094 275.949219 220.253906 294.3125 C 206.832031 312.089844 134.902344 401.066406 134.175781 401.964844 Z M 130.757812 406.191406 "/></svg></a>
+    <div class="hero-grid">
+      <div>
+        <h1 class="serif">Voz ao vivo para o <i>sim</i> mais bonito da sua vida.</h1>
+        <p class="lede">Aline Pascoal é uma cantora com mais de 20 anos de experiência em casamentos. Apaixonada pelo que faz, dona de uma voz singular e de um repertório elegante e sofisticado, oferece aos noivos a melhor experiência no início de suas famílias: o dia do casamento.</p>
+        <div class="btns">
+          <a class="btn solid" href="#repertorio" data-list><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>Ouvir as músicas</a>
+          <a class="btn outline" href="https://wa.me/5531996282881?text=Ol%C3%A1%20Aline!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20casamento.">Pedir orçamento no WhatsApp</a>
+        </div>
+        <div class="facts"><span><b>+20</b> anos em casamentos</span><span>Belo Horizonte e região</span></div>
+      </div>
+      <figure class="photo" style="margin:0">
+        <img src="foto.jpg" alt="Aline Pascoal sorrindo, de vestido azul">
+        <span class="credit">Foto: Jucimar Resende</span>
+        <svg class="heart" viewBox="20 200 222 214" aria-hidden="true"><path class="ghost" d="M 130.769531 257.984375 L 127.160156 262.667969 C 124.039062 266.714844 121.179688 270.746094 118.65625 274.652344 C 115.308594 279.839844 117.167969 287.046875 120.621094 291.195312 C 122.777344 293.792969 126.472656 295.339844 130.503906 295.339844 L 130.714844 295.332031 L 131.0625 295.339844 L 131.066406 295.339844 C 135.066406 295.339844 138.761719 293.792969 140.917969 291.199219 L 140.917969 291.195312 C 143.996094 287.496094 146.316406 280.878906 142.730469 274.394531 C 140.875 271.046875 138.316406 267.746094 135.605469 264.25 Z M 81.476562 221.808594 C 67.089844 221.808594 53.625 229.203125 45.914062 241.78125 C 36.738281 256.75 37.652344 275.277344 48.246094 288.984375 C 60.089844 304.304688 116.28125 374.203125 130.773438 392.21875 C 145.296875 374.234375 201.601562 304.460938 213.253906 289.027344 C 224.886719 273.617188 225.660156 258.164062 215.617188 241.78125 C 206.679688 227.195312 190 219.585938 173.128906 222.378906 C 162.574219 224.132812 153.929688 229.054688 147.433594 237.007812 C 145.171875 239.773438 142.921875 242.542969 140.675781 245.320312 L 136.28125 250.761719 L 142.535156 258.875 C 145.332031 262.480469 148.226562 266.207031 150.402344 270.148438 C 155.121094 278.671875 154.042969 289.136719 147.664062 296.808594 C 143.804688 301.449219 137.742188 304.113281 131.035156 304.113281 C 130.945312 304.113281 130.855469 304.113281 130.769531 304.109375 C 130.671875 304.113281 130.589844 304.113281 130.503906 304.113281 C 123.796875 304.113281 117.734375 301.449219 113.875 296.804688 C 108.289062 290.089844 105.605469 278.6875 111.289062 269.890625 C 113.941406 265.78125 116.945312 261.550781 120.210938 257.3125 L 125.253906 250.769531 L 120.851562 245.320312 C 118.609375 242.542969 116.359375 239.773438 114.097656 237.007812 C 107.601562 229.054688 98.957031 224.132812 88.402344 222.378906 C 86.082031 221.996094 83.765625 221.808594 81.476562 221.808594 M 130.757812 406.191406 L 127.347656 401.957031 C 126.625 401.058594 54.914062 311.953125 41.304688 294.351562 C 28.460938 277.734375 27.335938 255.296875 38.433594 237.195312 C 49.246094 219.550781 69.429688 210.347656 89.839844 213.726562 C 102.558594 215.839844 113.007812 221.804688 120.894531 231.457031 C 123.160156 234.234375 125.421875 237.019531 127.679688 239.808594 L 130.761719 243.625 L 130.769531 243.613281 L 130.773438 243.621094 L 133.851562 239.808594 C 136.105469 237.019531 138.367188 234.234375 140.636719 231.457031 C 148.523438 221.804688 158.972656 215.839844 171.691406 213.726562 C 192.101562 210.34375 212.28125 219.554688 223.097656 237.195312 C 235.074219 256.734375 234.121094 275.949219 220.253906 294.3125 C 206.832031 312.089844 134.902344 401.066406 134.175781 401.964844 Z M 130.757812 406.191406 "/><path class="trace" d="M 130.769531 257.984375 L 127.160156 262.667969 C 124.039062 266.714844 121.179688 270.746094 118.65625 274.652344 C 115.308594 279.839844 117.167969 287.046875 120.621094 291.195312 C 122.777344 293.792969 126.472656 295.339844 130.503906 295.339844 L 130.714844 295.332031 L 131.0625 295.339844 L 131.066406 295.339844 C 135.066406 295.339844 138.761719 293.792969 140.917969 291.199219 L 140.917969 291.195312 C 143.996094 287.496094 146.316406 280.878906 142.730469 274.394531 C 140.875 271.046875 138.316406 267.746094 135.605469 264.25 Z M 81.476562 221.808594 C 67.089844 221.808594 53.625 229.203125 45.914062 241.78125 C 36.738281 256.75 37.652344 275.277344 48.246094 288.984375 C 60.089844 304.304688 116.28125 374.203125 130.773438 392.21875 C 145.296875 374.234375 201.601562 304.460938 213.253906 289.027344 C 224.886719 273.617188 225.660156 258.164062 215.617188 241.78125 C 206.679688 227.195312 190 219.585938 173.128906 222.378906 C 162.574219 224.132812 153.929688 229.054688 147.433594 237.007812 C 145.171875 239.773438 142.921875 242.542969 140.675781 245.320312 L 136.28125 250.761719 L 142.535156 258.875 C 145.332031 262.480469 148.226562 266.207031 150.402344 270.148438 C 155.121094 278.671875 154.042969 289.136719 147.664062 296.808594 C 143.804688 301.449219 137.742188 304.113281 131.035156 304.113281 C 130.945312 304.113281 130.855469 304.113281 130.769531 304.109375 C 130.671875 304.113281 130.589844 304.113281 130.503906 304.113281 C 123.796875 304.113281 117.734375 301.449219 113.875 296.804688 C 108.289062 290.089844 105.605469 278.6875 111.289062 269.890625 C 113.941406 265.78125 116.945312 261.550781 120.210938 257.3125 L 125.253906 250.769531 L 120.851562 245.320312 C 118.609375 242.542969 116.359375 239.773438 114.097656 237.007812 C 107.601562 229.054688 98.957031 224.132812 88.402344 222.378906 C 86.082031 221.996094 83.765625 221.808594 81.476562 221.808594 M 130.757812 406.191406 L 127.347656 401.957031 C 126.625 401.058594 54.914062 311.953125 41.304688 294.351562 C 28.460938 277.734375 27.335938 255.296875 38.433594 237.195312 C 49.246094 219.550781 69.429688 210.347656 89.839844 213.726562 C 102.558594 215.839844 113.007812 221.804688 120.894531 231.457031 C 123.160156 234.234375 125.421875 237.019531 127.679688 239.808594 L 130.761719 243.625 L 130.769531 243.613281 L 130.773438 243.621094 L 133.851562 239.808594 C 136.105469 237.019531 138.367188 234.234375 140.636719 231.457031 C 148.523438 221.804688 158.972656 215.839844 171.691406 213.726562 C 192.101562 210.34375 212.28125 219.554688 223.097656 237.195312 C 235.074219 256.734375 234.121094 275.949219 220.253906 294.3125 C 206.832031 312.089844 134.902344 401.066406 134.175781 401.964844 Z M 130.757812 406.191406 "/></svg>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<style>
+.program{padding-top:48px;padding-bottom:12px}
+.program h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(36px,5vw,48px);line-height:1.05;font-weight:500}
+.program p.sub{color:var(--soft);margin:8px 0 22px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);columns:2;column-gap:40px}
+.list li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.list li{position:relative}
+.list button{display:flex;width:100%;text-align:left;align-items:center;gap:14px;min-height:60px;padding:10px 2px}
+.list .bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--coral);transition:width .25s linear}
+.list .on .t{color:var(--coral)}
+.list .dot .pa{display:none}.list .on .dot{background:var(--coral);color:#fff}.list .on .dot .pa{display:block}.list .on .dot .pl{display:none}
+.list .dot{width:28px;height:28px;flex:none;border-radius:50%;background:var(--tint);display:grid;place-items:center;color:var(--coral)}
+.list .dot svg{width:11px;height:11px;fill:currentColor}.list .dot .pl{margin-left:2px}
+.list .t{flex:1;font-family:"Sora",sans-serif;font-size:18px;line-height:1.2}
+.list .d{color:var(--soft);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:720px){.list{columns:1}}
+</style>
+<section class="wrap program" id="repertorio">
+  <h2>O repertório</h2>
+  <p class="sub">Toque numa música para ouvir. Os vídeos estão logo abaixo.</p>
+  <ol class="list" id="list"></ol>
+</section>
+
+<style>
+.feed{padding-top:28px;padding-bottom:56px}
+.auto{display:none}
+.js .auto{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:520px;margin:0 0 28px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;font-size:15px;color:var(--soft)}
+.sw{position:relative;width:48px;height:28px;border-radius:999px;background:var(--line);flex:none;transition:background .2s}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sw.on{background:var(--coral)}.sw.on:after{left:23px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 28px}
+.track{scroll-margin-top:16px}
+.track h3{font-size:21px;font-weight:600;line-height:1.2}
+.track .d{color:var(--soft);font-size:14px;margin:2px 0 12px;display:block}
+.frame{position:relative;padding-top:177.78%;height:0;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 22px 50px -26px rgba(184,68,44,.55)}
+.frame video{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover{display:none}
+.js .cover{display:block;position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(to top,rgba(43,26,21,.7),rgba(43,26,21,0) 45%)}
+.pbtn{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.pbtn svg{width:28px;height:28px;fill:#fff;margin-left:4px}
+.lbl{position:absolute;left:16px;bottom:16px;color:#fff;font-size:14px;font-weight:600}
+.playing .cover{display:none!important}
+.loading .pbtn{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+</style>
+<main class="wrap feed">
+  <div class="auto"><span>Tocar a próxima música automaticamente</span><button type="button" class="sw on" id="autoSw" aria-pressed="true" aria-label="Tocar a próxima automaticamente"></button></div>
+  <div class="grid" id="feed">
+<section class="track" id="t1"><h3>És o Sentido</h3><span class="d">0:40</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t1.jpg" src="v/t1.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t2"><h3>Pra Sempre</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t2.jpg" src="v/t2.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t3"><h3>Como É Grande o Meu Amor</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t3.jpg" src="v/t3.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t4"><h3>Aconchego</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t4.jpg" src="v/t4.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t5"><h3>Faltando um Pedaço</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t5.jpg" src="v/t5.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t6"><h3>Can&#39;t Help Falling in Love</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t6.jpg" src="v/t6.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t7"><h3>Ave Maria (Gounod)</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t7.jpg" src="v/t7.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t8"><h3>Ave Maria (Schubert)</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t8.jpg" src="v/t8.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+  </div>
+</main>
+
+<style>
+.closing{background:var(--coral);color:#fff;padding-top:56px;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.closing .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.closing svg.mini{width:90px;height:auto}
+.closing svg.mini path{fill:none;stroke:#fff;stroke-width:5}
+.closing h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:500;margin-bottom:14px}
+.closing p{margin:0 0 22px;max-width:46ch;opacity:.95}
+.closing small{display:block;margin-top:18px;font-size:14px;opacity:.85}
+@media (max-width:600px){.closing .in{grid-template-columns:1fr}.closing svg.mini{width:64px}}
+</style>
+<footer class="closing">
+  <div class="wrap in">
+    <svg class="mini" viewBox="20 200 222 214" aria-hidden="true"><path d="M 130.769531 257.984375 L 127.160156 262.667969 C 124.039062 266.714844 121.179688 270.746094 118.65625 274.652344 C 115.308594 279.839844 117.167969 287.046875 120.621094 291.195312 C 122.777344 293.792969 126.472656 295.339844 130.503906 295.339844 L 130.714844 295.332031 L 131.0625 295.339844 L 131.066406 295.339844 C 135.066406 295.339844 138.761719 293.792969 140.917969 291.199219 L 140.917969 291.195312 C 143.996094 287.496094 146.316406 280.878906 142.730469 274.394531 C 140.875 271.046875 138.316406 267.746094 135.605469 264.25 Z M 81.476562 221.808594 C 67.089844 221.808594 53.625 229.203125 45.914062 241.78125 C 36.738281 256.75 37.652344 275.277344 48.246094 288.984375 C 60.089844 304.304688 116.28125 374.203125 130.773438 392.21875 C 145.296875 374.234375 201.601562 304.460938 213.253906 289.027344 C 224.886719 273.617188 225.660156 258.164062 215.617188 241.78125 C 206.679688 227.195312 190 219.585938 173.128906 222.378906 C 162.574219 224.132812 153.929688 229.054688 147.433594 237.007812 C 145.171875 239.773438 142.921875 242.542969 140.675781 245.320312 L 136.28125 250.761719 L 142.535156 258.875 C 145.332031 262.480469 148.226562 266.207031 150.402344 270.148438 C 155.121094 278.671875 154.042969 289.136719 147.664062 296.808594 C 143.804688 301.449219 137.742188 304.113281 131.035156 304.113281 C 130.945312 304.113281 130.855469 304.113281 130.769531 304.109375 C 130.671875 304.113281 130.589844 304.113281 130.503906 304.113281 C 123.796875 304.113281 117.734375 301.449219 113.875 296.804688 C 108.289062 290.089844 105.605469 278.6875 111.289062 269.890625 C 113.941406 265.78125 116.945312 261.550781 120.210938 257.3125 L 125.253906 250.769531 L 120.851562 245.320312 C 118.609375 242.542969 116.359375 239.773438 114.097656 237.007812 C 107.601562 229.054688 98.957031 224.132812 88.402344 222.378906 C 86.082031 221.996094 83.765625 221.808594 81.476562 221.808594 M 130.757812 406.191406 L 127.347656 401.957031 C 126.625 401.058594 54.914062 311.953125 41.304688 294.351562 C 28.460938 277.734375 27.335938 255.296875 38.433594 237.195312 C 49.246094 219.550781 69.429688 210.347656 89.839844 213.726562 C 102.558594 215.839844 113.007812 221.804688 120.894531 231.457031 C 123.160156 234.234375 125.421875 237.019531 127.679688 239.808594 L 130.761719 243.625 L 130.769531 243.613281 L 130.773438 243.621094 L 133.851562 239.808594 C 136.105469 237.019531 138.367188 234.234375 140.636719 231.457031 C 148.523438 221.804688 158.972656 215.839844 171.691406 213.726562 C 192.101562 210.34375 212.28125 219.554688 223.097656 237.195312 C 235.074219 256.734375 234.121094 275.949219 220.253906 294.3125 C 206.832031 312.089844 134.902344 401.066406 134.175781 401.964844 Z M 130.757812 406.191406 "/></svg>
+    <div>
+      <h2>Vamos montar a trilha do seu casamento?</h2>
+      <p>Te ajudo a escolher as músicas certas que vão contar a sua história de amor e da sua família de uma forma muito especial.</p>
+      <div class="btns"><a class="btn solid" href="https://wa.me/5531996282881?text=Ol%C3%A1%20Aline!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20casamento."><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.3-1.5-.6-.6-1.1-1.3-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+      <small><a href="../" style="color:#fff">Voltar para a página inicial</a> · WhatsApp (31) 99628-2881 · Instagram @musicapracasarmg</small>
+    </div>
+  </div>
+</footer>
+
+<style>.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}</style>
+<audio id="sp" preload="none"></audio>
+
+<script>
+{
+const tracks=[].slice.call(document.querySelectorAll(".track"));
+const list=document.getElementById("list");
+list.innerHTML=tracks.map((t,i)=>{const h=t.querySelector("h3").textContent,d=t.querySelector(".d").textContent;return '<li><button type="button" data-song="'+i+'"><span class="dot"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><span class="t">'+h.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")+'</span><span class="d">'+d+'</span></button><span class="bar"></span></li>'}).join("");
+let auto=true;const sw=document.getElementById("autoSw");
+sw.onclick=()=>{auto=!auto;sw.className="sw"+(auto?" on":"");sw.setAttribute("aria-pressed",auto)};
+function blobify(v){
+  const src=v.getAttribute("src")||"";
+  if(v.dataset.blob||src.indexOf("data:")!==0||!window.Blob||!window.atob)return;
+  try{const b=atob(src.slice(src.indexOf(",")+1)),n=b.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=b.charCodeAt(i);v.dataset.blob="1";v.src=URL.createObjectURL(new Blob([u],{type:"video/mp4"}))}catch(e){}
+}
+/* no arquivo único, prepara os vídeos aos poucos depois que a página abre, para o play responder na hora */
+let bi=0;function nextBlob(){if(bi<tracks.length){blobify(tracks[bi++].querySelector("video"));setTimeout(nextBlob,250)}}
+window.addEventListener("load",()=>setTimeout(nextBlob,800));
+function stopOthers(cur){tracks.forEach(t=>{const v=t.querySelector("video");if(v!==cur&&!v.paused)v.pause()})}
+/* lista de músicas: toca só o áudio, ali mesmo */
+const sp=document.getElementById("sp"),lis=[].slice.call(list.children);let cur=-1;
+function mark(){lis.forEach((li,i)=>{li.classList.toggle("on",i===cur&&!sp.paused);if(i!==cur)li.querySelector(".bar").style.width="0"})}
+function playSong(i){
+  const v=tracks[i].querySelector("video");blobify(v);
+  if(cur===i&&!sp.paused){sp.pause();return}
+  if(cur!==i){sp.src=v.src;cur=i}
+  stopOthers(null);bgStop();
+  const p=sp.play();if(p&&p.catch)p.catch(()=>{});mark();
+}
+list.addEventListener("click",e=>{const b=e.target.closest("[data-song]");if(b)playSong(+b.dataset.song)});
+sp.addEventListener("play",mark);sp.addEventListener("pause",mark);
+sp.addEventListener("timeupdate",()=>{if(cur>=0&&sp.duration)lis[cur].querySelector(".bar").style.width=(100*sp.currentTime/sp.duration)+"%"});
+sp.addEventListener("ended",()=>{const n=cur+1;mark();if(auto&&n<tracks.length)playSong(n)});
+function goTo(t){
+  const y=t.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-12,before=window.pageYOffset;
+  try{window.scrollTo({top:y,behavior:"smooth"})}catch(e){window.scrollTo(0,y)}
+  setTimeout(()=>{if(Math.abs(window.pageYOffset-before)<2&&Math.abs(t.getBoundingClientRect().top)>40){try{t.scrollIntoView()}catch(e){}if(Math.abs(t.getBoundingClientRect().top)>40)location.hash=t.id}},450);
+}
+function start(t){
+  const v=t.querySelector("video"),f=t.querySelector(".frame");
+  stopOthers(v);bgStop();v.controls=true;f.classList.add("playing");
+  let p;try{p=v.play()}catch(e){}
+  if(p&&p.catch)p.catch(()=>{});
+}
+tracks.forEach((t,i)=>{
+  const v=t.querySelector("video");
+  v.controls=false;
+  t.querySelector(".cover").addEventListener("click",()=>start(t));
+  v.addEventListener("play",()=>stopOthers(v));
+  v.addEventListener("ended",()=>{if(auto&&tracks[i+1]){const nx=tracks[i+1];goTo(nx);start(nx)}});
+});
+function bgStop(){}
+document.addEventListener("play",e=>{if(e.target.tagName==="VIDEO")sp.pause()},true);
+/* entrada suave dos blocos ao rolar */
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});document.querySelectorAll(".track,.program,.closing .in").forEach(el=>{el.classList.add("rv");io.observe(el)})}
+
+document.addEventListener("click",e=>{
+  const l=e.target.closest("a[data-list]");if(l){e.preventDefault();goTo(document.getElementById("repertorio"));playSong(0);return}
+  const a=e.target.closest("a[data-play]");if(!a)return;
+  const t=document.getElementById(a.getAttribute("href").slice(1));if(!t)return;
+  e.preventDefault();goTo(t);start(t);
+});
+}
+</script>
+</body>
+</html>
