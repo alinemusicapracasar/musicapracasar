@@ -49,7 +49,8 @@ header svg{position:absolute;right:-30px;bottom:-30px;width:240px;opacity:.16}
 .pl .b{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--soft);font-size:11px;text-decoration:none}
 .pl .b i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
 .pl .b:hover i{transform:translateY(-2px)}
-.b.yt i{background:#e62117}.b.sp i{background:#1db954}
+.b.yt i{background:#e62117}.b.ym i{background:#c4161c}.b.sp i{background:#1db954}
+@media(max-width:600px){.pl{padding:16px 16px 16px 18px;gap:10px}.pl .bt{gap:8px}.pl .b i{width:40px;height:40px}.pl .b{font-size:10px}}
 .pl .tx{flex:1 1 140px}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 40px}
 </style>
@@ -85,8 +86,9 @@ const PL=[
  ['Músicas Clássicas','Combinam com qualquer cerimônia','https://www.youtube.com/playlist?list=PLq-2GXvTPMPIsoCib6lLg7bt068B2TDR5','https://open.spotify.com/playlist/7euVIU4GfUolus9KqCIKts']
 ];
 const YT='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
+const YM='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>';
 const SP='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M6.5 9.3c3.7-1.1 7.7-.8 11 1M7.2 12.6c3-.8 6.1-.5 8.8.9M7.9 15.7c2.3-.6 4.6-.4 6.6.7" fill="none" stroke="#1db954" stroke-width="1.8" stroke-linecap="round"/></svg>';
-document.getElementById('list').innerHTML=PL.map(([n,d,y,sp])=>`<div class="pl"><div class="tx"><span class="t">${n}</span><span class="d">${d}</span></div><div class="bt"><a class="b yt" href="${y}" target="_blank" rel="noopener" aria-label="Ouvir ${n} no YouTube"><i>${YT}</i>YouTube</a>${sp?`<a class="b sp" href="${sp}" target="_blank" rel="noopener" aria-label="Ouvir ${n} no Spotify"><i>${SP}</i>Spotify</a>`:''}</div></div>`).join('');
+document.getElementById('list').innerHTML=PL.map(([n,d,y,sp])=>`<div class="pl"><div class="tx"><span class="t">${n}</span><span class="d">${d}</span></div><div class="bt"><a class="b yt" href="${y}" target="_blank" rel="noopener" aria-label="Ouvir ${n} no YouTube"><i>${YT}</i>YouTube</a><a class="b ym" href="${y.replace('www.youtube.com','music.youtube.com')}" target="_blank" rel="noopener" aria-label="Ouvir ${n} no YouTube Music"><i>${YM}</i>YT Music</a>${sp?`<a class="b sp" href="${sp}" target="_blank" rel="noopener" aria-label="Ouvir ${n} no Spotify"><i>${SP}</i>Spotify</a>`:''}</div></div>`).join('');
 }
 </script>
 </body>
