@@ -529,7 +529,10 @@ body {
   document.getElementById('entrar').addEventListener('click', function () { entra(true); });
   document.getElementById('entrarSem').addEventListener('click', function () { entra(false); });
   // quem já entrou e voltou de outra página do site não vê a tela de boas-vindas de novo
-  try { if (sessionStorage.getItem('mpcEntrou')) { tela.style.transition = 'none'; entra(false); } } catch (e) {}
+  try {
+    var ref = document.referrer, vemDoSite = ref.indexOf(location.origin) === 0 && ref.slice(location.origin.length).replace(/[?#].*$/, '') !== '/';
+    if (sessionStorage.getItem('mpcEntrou') && vemDoSite) { tela.style.transition = 'none'; entra(false); }
+  } catch (e) {}
   document.getElementById('tocaPausa').addEventListener('click', function () { if (som.paused) toca(); else { som.pause(); mostra(false); } });
   document.getElementById('proxima').addEventListener('click', function () { carrega(atual + 1); toca(); });
   som.addEventListener('ended', function () { carrega(atual + 1); toca(); });
