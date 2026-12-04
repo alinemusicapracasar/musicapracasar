@@ -42,12 +42,15 @@ header svg{position:absolute;right:-30px;bottom:-30px;width:240px;opacity:.16}
 
 <style>
 .list{display:grid;gap:14px;margin-top:-44px;position:relative;padding-bottom:48px}
-.pl{display:flex;align-items:center;gap:18px;padding:18px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;color:var(--ink);text-decoration:none;box-shadow:0 8px 24px -16px rgba(80,30,10,.35);transition:transform .15s,border-color .15s}
-.pl:hover{transform:translateY(-2px);border-color:var(--coral)}
-.pl .play{flex:none;width:56px;height:56px;border-radius:50%;background:#e62117;display:grid;place-items:center}
+.pl{display:flex;align-items:center;gap:14px;padding:18px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px -16px rgba(80,30,10,.35)}
 .pl .t{font-family:"Dancing Script",cursive;font-weight:600;font-size:clamp(26px,4.5vw,32px);line-height:1.1;display:block}
 .pl .d{display:block;color:var(--soft);font-size:15px;margin-top:2px}
-.pl .go{margin-left:auto;flex:none;color:var(--coral);font-size:26px}
+.pl .bt{display:flex;gap:14px;flex:none}
+.pl .b{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--soft);font-size:11px;text-decoration:none}
+.pl .b i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
+.pl .b:hover i{transform:translateY(-2px)}
+.b.yt i{background:#e62117}.b.sp i{background:#1db954}
+.pl .tx{flex:1 1 140px}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 40px}
 </style>
 <main class="wrap">
@@ -75,13 +78,15 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 40px}
 {
 /* [nome, descrição, link] */
 const PL=[
- ['Música Católica','Para cerimônias na igreja','https://www.youtube.com/playlist?list=PLq-2GXvTPMPIFbFGc_cVQUEkaNOzJkHqe'],
- ['Música Gospel','Para cerimônias evangélicas','https://www.youtube.com/playlist?list=PLq-2GXvTPMPJQ4jaq15gBjnPV-KYF6NSw'],
- ['Música Internacional','Clássicos românticos em outros idiomas','https://www.youtube.com/playlist?list=PLq-2GXvTPMPJ6sor7HuZmnXLORiPLY3Jb'],
- ['MPB','O melhor da música brasileira para casar','https://www.youtube.com/playlist?list=PLq-2GXvTPMPL_otC-4Y2vVPMSURyuoMNb'],
- ['Músicas Clássicas','Combinam com qualquer cerimônia','https://www.youtube.com/playlist?list=PLq-2GXvTPMPIsoCib6lLg7bt068B2TDR5']
+ ['Música Católica','Para cerimônias na igreja','https://www.youtube.com/playlist?list=PLq-2GXvTPMPIFbFGc_cVQUEkaNOzJkHqe','https://open.spotify.com/playlist/1qdEraRbbeYqcXXHgQxKpl'],
+ ['Música Gospel','Para cerimônias evangélicas','https://www.youtube.com/playlist?list=PLq-2GXvTPMPJQ4jaq15gBjnPV-KYF6NSw','https://open.spotify.com/playlist/6ExQT2TtnZSrOIRIHx9bYg'],
+ ['Música Internacional','Clássicos românticos em outros idiomas','https://www.youtube.com/playlist?list=PLq-2GXvTPMPJ6sor7HuZmnXLORiPLY3Jb','https://open.spotify.com/playlist/4bgEXrudHXNR2vyK50FbRr'],
+ ['MPB','O melhor da música brasileira para casar','https://www.youtube.com/playlist?list=PLq-2GXvTPMPL_otC-4Y2vVPMSURyuoMNb','https://open.spotify.com/playlist/3pVLbjU3NAtRPUmWJFtq5k'],
+ ['Músicas Clássicas','Combinam com qualquer cerimônia','https://www.youtube.com/playlist?list=PLq-2GXvTPMPIsoCib6lLg7bt068B2TDR5','https://open.spotify.com/playlist/7euVIU4GfUolus9KqCIKts']
 ];
-document.getElementById('list').innerHTML=PL.map(([n,d,u])=>`<a class="pl" href="${u}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span><span class="t">${n}</span><span class="d">${d}</span></span><span class="go" aria-hidden="true">›</span></a>`).join('');
+const YT='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
+const SP='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M6.5 9.3c3.7-1.1 7.7-.8 11 1M7.2 12.6c3-.8 6.1-.5 8.8.9M7.9 15.7c2.3-.6 4.6-.4 6.6.7" fill="none" stroke="#1db954" stroke-width="1.8" stroke-linecap="round"/></svg>';
+document.getElementById('list').innerHTML=PL.map(([n,d,y,sp])=>`<div class="pl"><div class="tx"><span class="t">${n}</span><span class="d">${d}</span></div><div class="bt"><a class="b yt" href="${y}" target="_blank" rel="noopener" aria-label="Ouvir ${n} no YouTube"><i>${YT}</i>YouTube</a>${sp?`<a class="b sp" href="${sp}" target="_blank" rel="noopener" aria-label="Ouvir ${n} no Spotify"><i>${SP}</i>Spotify</a>`:''}</div></div>`).join('');
 }
 </script>
 </body>
