@@ -297,6 +297,33 @@ body {
 .avaliar u { color: var(--laranja-escuro); font-weight: 700; text-underline-offset: 3px; }
 .avaliar:hover u, .avaliar:focus-visible u { color: var(--laranja); }
 .avaliar:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+
+/* ---------- Menu ---------- */
+.menu-site { position: absolute; top: 0; left: 0; right: 0; z-index: 12; display: flex; justify-content: flex-start; padding: 22px 7.4vw 0; pointer-events: none; }
+.menu-site ul { display: flex; gap: 4px; list-style: none; pointer-events: auto; margin-left: -12px; }
+.menu-site a { display: block; padding: 9px 12px; border-radius: 999px; font-weight: 700; font-size: 15px; letter-spacing: .02em; color: var(--texto); text-decoration: none; transition: background .25s, color .25s; }
+.menu-site a:hover, .menu-site a:focus-visible { background: var(--laranja); color: #fff; }
+.menu-site a:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+.menu-site .abre { display: none; pointer-events: auto; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 8px 22px -12px rgba(0,0,0,.45); cursor: pointer; place-items: center; }
+.menu-site .abre svg { width: 24px; height: 24px; stroke: var(--texto); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+@media (max-width: 1279px) { .menu-site { padding-left: 6vw; } }
+@media (max-width: 999px) {
+  .menu-site { justify-content: flex-end; padding: 14px 14px 0; }
+  .menu-site .abre { display: grid; }
+  .menu-site ul { margin-left: 0; display: none; position: absolute; top: 70px; right: 14px; flex-direction: column; gap: 0; min-width: 220px; padding: 8px; background: #fff; border-radius: 18px; box-shadow: 0 18px 40px -16px rgba(0,0,0,.4); }
+  .menu-site.aberto ul { display: flex; }
+  .menu-site a { font-size: 18px; padding: 13px 16px; }
+}
+
+/* ---------- Depoimento que passa sozinho ---------- */
+.dep-mini { display: block; margin-top: 26px; max-width: min(440px, 100%); padding: 14px 18px 14px 20px; border-left: 4px solid var(--laranja); background: #fff6f3; border-radius: 0 14px 14px 0; text-decoration: none; color: var(--texto); }
+.dep-mini .dep-texto { display: block; font-size: 17px; line-height: 1.35; font-style: italic; min-height: 4.05em; transition: opacity .38s, transform .38s; }
+.dep-mini .dep-texto::before { content: '“'; } .dep-mini .dep-texto::after { content: '”'; }
+.dep-mini .dep-nome { display: block; margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--laranja-escuro); transition: opacity .38s; }
+.dep-mini .dep-nome::after { content: '  ·  ver depoimentos'; font-weight: 400; color: #6b6b6b; text-decoration: underline; }
+.dep-mini.troca .dep-texto { opacity: 0; transform: translateY(8px); } .dep-mini.troca .dep-nome { opacity: 0; }
+@media (max-width: 999px) { .dep-mini .dep-texto { min-height: 5.4em; } }
+.dep-mini:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
 </style>
 </head>
 <body class="espera">
@@ -317,6 +344,15 @@ body {
 <audio id="som" preload="auto"></audio>
 
 <main class="hero">
+  <nav class="menu-site" id="menuSite" aria-label="Menu">
+    <button class="abre" type="button" aria-expanded="false" aria-controls="menuLista" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul id="menuLista">
+      <li><a href="sobre/#quem-somos">Quem somos</a></li>
+      <li><a href="sobre/#onde-atendemos">Onde atendemos</a></li>
+      <li><a href="portfolio/">Portfólio</a></li>
+      <li><a href="sobre/#depoimentos">Depoimentos</a></li>
+    </ul>
+  </nav>
   <!-- Foto -->
   <div class="foto" aria-hidden="true">
     <picture>
@@ -371,6 +407,11 @@ body {
     <a class="avaliar anima" style="--d:1.22s" href="https://g.page/r/CQEavO7CxvivEAI/review" target="_blank" rel="noopener">
       <span class="estrelas" aria-hidden="true">★★★★★</span>
       <span>Já casou com a gente? <u>Avalie no Google</u></span>
+    </a>
+
+    <a class="dep-mini anima" style="--d:1.24s" href="sobre/#depoimentos" data-depoimentos data-tempo="6500" aria-live="polite">
+      <span class="dep-texto"></span>
+      <span class="dep-nome"></span>
     </a>
 
     <nav class="redes anima" style="--d:1.25s" aria-label="Redes sociais">
@@ -490,6 +531,14 @@ body {
   som.addEventListener('ended', function () { carrega(atual + 1); toca(); });
   som.addEventListener('pause', function () { if (!som.ended) mostra(false); });
   som.addEventListener('play', function () { mostra(true); });
+})();
+</script>
+<script src="assets/depoimentos.js"></script>
+<script>
+(function () {
+  var m = document.getElementById('menuSite'), b = m.querySelector('.abre');
+  b.addEventListener('click', function () { var a = m.classList.toggle('aberto'); b.setAttribute('aria-expanded', a); b.setAttribute('aria-label', a ? 'Fechar menu' : 'Abrir menu'); });
+  document.addEventListener('click', function (e) { if (!m.contains(e.target)) { m.classList.remove('aberto'); b.setAttribute('aria-expanded', 'false'); } });
 })();
 </script>
 </body>
