@@ -28,6 +28,19 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<nav class="menu-port" aria-label="Menu">
+  <a href="../">Início</a>
+  <a href="../sobre/#quem-somos">Quem somos</a>
+  <a href="../sobre/#onde-atendemos">Onde atendemos</a>
+  <a href="./" aria-current="page">Portfólio</a>
+  <a href="../sobre/#depoimentos">Depoimentos</a>
+</nav>
+<style>
+.menu-port{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:#ec6245;box-shadow:0 6px 18px -14px rgba(60,15,5,.6);font:600 15px/1.2 "Manrope",-apple-system,"Segoe UI",Roboto,sans-serif}
+.menu-port a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.14)}
+.menu-port a:hover,.menu-port a[aria-current]{background:rgba(255,255,255,.3)}
+@media (max-width:600px){.menu-port{position:relative}}
+</style>
 
 
 <style>
