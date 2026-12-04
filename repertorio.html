@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escolha seu repertório</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: delicada, acolhedora, como um convite da cantora
+   IDEA: um cartão de casamento com as playlists para ouvir
+   PICTURE: os próprios botões das playlists, grandes e fáceis de tocar
+   COLOUR and TYPE: coral da Música pra Casar, papel creme; Dancing Script + Jost
+   LAYOUT: uma coluna, faixa coral no topo, lista de playlists abaixo */
+:root{color-scheme:light dark;--bg:light-dark(#fbf5ee,#1d1714);--card:light-dark(#fff,#28201c);--ink:light-dark(#2b211d,#f4ebe3);--soft:light-dark(#7a6a61,#bfaea2);--coral:light-dark(#e2694a,#f08a6c);--line:light-dark(#ecdccf,#3d312b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(5vw,16px)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--coral);color:#fff;padding:clamp(40px,7vw,80px) 0 clamp(70px,9vw,110px);position:relative;overflow:hidden;text-align:center}
+header .brand{font-size:14px;opacity:.9;margin-bottom:10px}
+header h1{font-family:"Dancing Script",cursive;font-weight:600;font-size:clamp(42px,8vw,64px);line-height:1.05;margin:0;text-wrap:balance}
+header p{max-width:48ch;margin:16px auto 0;font-size:17px;opacity:.95}
+header svg{position:absolute;right:-30px;bottom:-30px;width:240px;opacity:.16}
+@media(max-width:600px){header svg{width:150px}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="brand">Música pra Casar · Aline Pascoal</div>
+    <h1>Escute e Escolha o Seu Repertório</h1>
+    <p>Separei estas playlists com músicas lindas para casamento. Ouçam com calma, de preferência juntos, e depois me contem quais tocaram o coração de vocês.</p>
+  </div>
+  <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6"><circle cx="78" cy="110" r="46"/><circle cx="122" cy="110" r="46"/></g></svg>
+</header>
+
+<style>
+.list{display:grid;gap:14px;margin-top:-44px;position:relative;padding-bottom:56px}
+.pl{display:flex;align-items:center;gap:18px;padding:18px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;color:var(--ink);text-decoration:none;box-shadow:0 8px 24px -16px rgba(80,30,10,.35);transition:transform .15s,border-color .15s}
+.pl:hover{transform:translateY(-2px);border-color:var(--coral)}
+.pl .play{flex:none;width:56px;height:56px;border-radius:50%;background:#e62117;display:grid;place-items:center}
+.pl .t{font-family:"Dancing Script",cursive;font-weight:600;font-size:clamp(26px,4.5vw,32px);line-height:1.1;display:block}
+.pl .d{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.pl .go{margin-left:auto;flex:none;color:var(--coral);font-size:26px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 40px}
+</style>
+<main class="wrap">
+  <div class="list" id="list"></div>
+</main>
+<footer>Música pra Casar · @musicapracasarmg</footer>
+
+<script>
+{
+/* [nome, descrição, link] */
+const PL=[
+ ['Música Católica','Para cerimônias na igreja','https://www.youtube.com/playlist?list=PLq-2GXvTPMPIFbFGc_cVQUEkaNOzJkHqe'],
+ ['Música Gospel','Para cerimônias evangélicas','https://www.youtube.com/playlist?list=PLq-2GXvTPMPJQ4jaq15gBjnPV-KYF6NSw'],
+ ['Música Internacional','Clássicos românticos em outros idiomas','https://www.youtube.com/playlist?list=PLq-2GXvTPMPJ6sor7HuZmnXLORiPLY3Jb'],
+ ['MPB','O melhor da música brasileira para casar','https://www.youtube.com/playlist?list=PLq-2GXvTPMPL_otC-4Y2vVPMSURyuoMNb'],
+ ['Músicas Clássicas','Combinam com qualquer cerimônia','https://www.youtube.com/playlist?list=PLq-2GXvTPMPIsoCib6lLg7bt068B2TDR5']
+];
+document.getElementById('list').innerHTML=PL.map(([n,d,u])=>`<a class="pl" href="${u}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span><span class="t">${n}</span><span class="d">${d}</span></span><span class="go" aria-hidden="true">›</span></a>`).join('');
+}
+</script>
+</body>
+</html>
