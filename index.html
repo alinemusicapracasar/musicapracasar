@@ -299,9 +299,10 @@ body {
 .avaliar:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
 
 /* ---------- Menu ---------- */
-.menu-site { position: absolute; top: 0; left: 0; right: 0; z-index: 12; display: flex; justify-content: flex-start; padding: 22px 7.4vw 0; pointer-events: none; }
+.menu-site { position: absolute; top: 0; left: 0; right: 0; z-index: 12; display: flex; justify-content: flex-start; padding: 14px 7.4vw 0; pointer-events: none; }
+@media (min-width: 1000px) { .hero .conteudo { padding-top: 110px; } }
 .menu-site ul { display: flex; gap: 4px; list-style: none; pointer-events: auto; margin-left: -12px; }
-.menu-site a { display: block; padding: 9px 12px; border-radius: 999px; font-weight: 700; font-size: 15px; letter-spacing: .02em; color: var(--texto); text-decoration: none; transition: background .25s, color .25s; }
+.menu-site a { display: block; padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--laranja); text-decoration: none; transition: background .25s, color .25s; }
 .menu-site a:hover, .menu-site a:focus-visible { background: var(--laranja); color: #fff; }
 .menu-site a:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
 .menu-site .abre { display: none; pointer-events: auto; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 8px 22px -12px rgba(0,0,0,.45); cursor: pointer; place-items: center; }
