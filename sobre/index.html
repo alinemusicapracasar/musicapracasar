@@ -61,7 +61,8 @@ h2.serif{font-size:clamp(36px,5vw,54px);line-height:1.04}
 
 /* onde atendemos */
 #onde-atendemos{border-top:1px solid var(--line)}
-.onde{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.bh{margin:0}.bh svg{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 30px 60px -30px rgba(60,15,5,.55)}
+.onde{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .onde p{margin:16px 0 0;max-width:44ch}
 .cidades{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .cidades li{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:#fff}
@@ -136,45 +137,38 @@ h2.serif{font-size:clamp(36px,5vw,54px);line-height:1.04}
   <div class="wrap onde">
     <div>
       <span class="rotulo">Onde atendemos</span>
-      <h2 class="serif">Belo Horizonte e toda a região metropolitana</h2>
+      <h2 class="serif">Belo Horizonte e região metropolitana</h2>
       <p>Outra cidade? Fale com a gente.</p>
     </div>
-    <ul class="cidades" aria-label="Cidades atendidas">
-      <li class="bh">Belo Horizonte</li>
-      <li>Baldim</li>
-      <li>Betim</li>
-      <li>Brumadinho</li>
-      <li>Caeté</li>
-      <li>Capim Branco</li>
-      <li>Confins</li>
-      <li>Contagem</li>
-      <li>Esmeraldas</li>
-      <li>Florestal</li>
-      <li>Ibirité</li>
-      <li>Igarapé</li>
-      <li>Itaguara</li>
-      <li>Itatiaiuçu</li>
-      <li>Jaboticatubas</li>
-      <li>Juatuba</li>
-      <li>Lagoa Santa</li>
-      <li>Mário Campos</li>
-      <li>Mateus Leme</li>
-      <li>Matozinhos</li>
-      <li>Nova Lima</li>
-      <li>Nova União</li>
-      <li>Pedro Leopoldo</li>
-      <li>Raposos</li>
-      <li>Ribeirão das Neves</li>
-      <li>Rio Acima</li>
-      <li>Rio Manso</li>
-      <li>Sabará</li>
-      <li>Santa Luzia</li>
-      <li>São Joaquim de Bicas</li>
-      <li>São José da Lapa</li>
-      <li>Sarzedo</li>
-      <li>Taquaraçu de Minas</li>
-      <li>Vespasiano</li>
-    </ul>
+    <figure class="bh">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Ilustração de Belo Horizonte: Serra do Curral, prédios e a igreja da Pampulha">
+        <rect width="600" height="360" rx="28" fill="#ec6245"/>
+        <circle cx="468" cy="92" r="40" fill="#fff" opacity=".22"/>
+        <circle cx="468" cy="92" r="24" fill="#fff" opacity=".35"/>
+        <path d="M0 206 L52 176 L96 192 L150 146 L204 182 L262 134 L318 172 L372 128 L430 170 L486 144 L548 176 L600 158 L600 360 L0 360Z" fill="#fff" opacity=".16"/>
+        <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".9">
+          <rect x="300" y="150" width="34" height="96"/><rect x="340" y="120" width="40" height="126"/><rect x="388" y="168" width="30" height="78"/>
+          <rect x="424" y="140" width="36" height="106"/><rect x="466" y="182" width="28" height="64"/>
+        </g>
+        <g fill="#fff" opacity=".75">
+          <rect x="348" y="132" width="6" height="6"/><rect x="366" y="132" width="6" height="6"/><rect x="348" y="150" width="6" height="6"/><rect x="366" y="150" width="6" height="6"/>
+          <rect x="348" y="168" width="6" height="6"/><rect x="366" y="168" width="6" height="6"/><rect x="432" y="152" width="6" height="6"/><rect x="446" y="152" width="6" height="6"/>
+          <rect x="432" y="170" width="6" height="6"/><rect x="446" y="170" width="6" height="6"/><rect x="308" y="162" width="6" height="6"/><rect x="320" y="162" width="6" height="6"/>
+          <rect x="308" y="180" width="6" height="6"/><rect x="320" y="180" width="6" height="6"/>
+        </g>
+        <path d="M60 268 Q92 196 124 268 Q148 214 172 268 Q196 214 220 268 Q244 214 268 268" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M44 268 H312" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M276 268 L283 204 L295 204 L302 268" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M0 286 H600" stroke="#fff" stroke-width="3" opacity=".9"/>
+        <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55">
+          <path d="M70 308 q20 -8 40 0 t40 0"/><path d="M250 318 q20 -8 40 0 t40 0"/><path d="M430 306 q20 -8 40 0 t40 0"/><path d="M140 336 q20 -8 40 0 t40 0"/><path d="M360 338 q20 -8 40 0 t40 0"/>
+        </g>
+        <g transform="translate(382 56)">
+          <path d="M0 0c-15 0-27 12-27 27 0 20 27 46 27 46s27-26 27-46C27 12 15 0 0 0z" fill="#fff"/>
+          <path d="M0 37s-10-6.3-10-14.3a5.7 5.7 0 0 1 10-3.7 5.7 5.7 0 0 1 10 3.7C10 30.7 0 37 0 37z" fill="#ec6245"/>
+        </g>
+      </svg>
+    </figure>
   </div>
 </section>
 
