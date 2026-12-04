@@ -87,7 +87,7 @@ const PL=[
 ];
 const YT='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
 const YM='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>';
-const SP='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M6.5 9.3c3.7-1.1 7.7-.8 11 1M7.2 12.6c3-.8 6.1-.5 8.8.9M7.9 15.7c2.3-.6 4.6-.4 6.6.7" fill="none" stroke="#1db954" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const SP='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.6c4.5-1.4 9.6-1 13.6 1.3M6 12.2c3.8-1.1 8-.7 11.3 1.1M6.8 15.6c3-.8 6.2-.5 8.8.9" fill="none" stroke="#191414" stroke-width="2.1" stroke-linecap="round"/></svg>';
 document.getElementById('list').innerHTML=PL.map(([n,d,y,sp])=>`<div class="pl"><div class="tx"><span class="t">${n}</span><span class="d">${d}</span></div><div class="bt"><a class="b yt" href="${y}" target="_blank" rel="noopener" aria-label="Ouvir ${n} no YouTube"><i>${YT}</i>YouTube</a><a class="b ym" href="${y.replace('www.youtube.com','music.youtube.com')}" target="_blank" rel="noopener" aria-label="Ouvir ${n} no YouTube Music"><i>${YM}</i>YT Music</a>${sp?`<a class="b sp" href="${sp}" target="_blank" rel="noopener" aria-label="Ouvir ${n} no Spotify"><i>${SP}</i>Spotify</a>`:''}</div></div>`).join('');
 }
 </script>
