@@ -521,11 +521,14 @@ body {
   function toca() { var p = som.play(); mostra(true); if (p && p.catch) p.catch(function () { mostra(false); }); }
   function entra(comSom) {
     tela.classList.add('sai'); document.body.classList.remove('espera');
+    try { sessionStorage.setItem('mpcEntrou', '1'); } catch (e) {}
     barra.classList.add('mostra'); carrega(0); ligaFotos();
     if (comSom) toca(); else mostra(false);
   }
   document.getElementById('entrar').addEventListener('click', function () { entra(true); });
   document.getElementById('entrarSem').addEventListener('click', function () { entra(false); });
+  // quem já entrou e voltou de outra página do site não vê a tela de boas-vindas de novo
+  try { if (sessionStorage.getItem('mpcEntrou')) { tela.style.transition = 'none'; entra(false); } } catch (e) {}
   document.getElementById('tocaPausa').addEventListener('click', function () { if (som.paused) toca(); else { som.pause(); mostra(false); } });
   document.getElementById('proxima').addEventListener('click', function () { carrega(atual + 1); toca(); });
   som.addEventListener('ended', function () { carrega(atual + 1); toca(); });
