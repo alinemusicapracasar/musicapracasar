@@ -141,21 +141,21 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .pbtn{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .pbtn svg{width:28px;height:28px;fill:#fff;margin-left:4px}
 .lbl{position:absolute;left:16px;bottom:16px;color:#fff;font-size:14px;font-weight:600}
-.playing .cover{display:none!important}
+.cover{display:none!important}
 .loading .pbtn{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.5}}
 </style>
 <main class="wrap feed">
   <div class="auto"><span>Tocar a próxima música automaticamente</span><button type="button" class="sw on" id="autoSw" aria-pressed="true" aria-label="Tocar a próxima automaticamente"></button></div>
   <div class="grid" id="feed">
-<section class="track" id="t1"><h3>És o Sentido</h3><span class="d">0:40</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t1.jpg" src="v/t1.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
-<section class="track" id="t2"><h3>Pra Sempre</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t2.jpg" src="v/t2.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
-<section class="track" id="t3"><h3>Como É Grande o Meu Amor</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t3.jpg" src="v/t3.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
-<section class="track" id="t4"><h3>Aconchego</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t4.jpg" src="v/t4.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
-<section class="track" id="t5"><h3>Faltando um Pedaço</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t5.jpg" src="v/t5.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
-<section class="track" id="t6"><h3>Can&#39;t Help Falling in Love</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t6.jpg" src="v/t6.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
-<section class="track" id="t7"><h3>Ave Maria (Gounod)</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t7.jpg" src="v/t7.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
-<section class="track" id="t8"><h3>Ave Maria (Schubert)</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="none" poster="v/t8.jpg" src="v/t8.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t1"><h3>És o Sentido</h3><span class="d">0:40</span><div class="frame"><video controls playsinline webkit-playsinline preload="metadata" poster="v/t1.jpg" src="v/t1.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t2"><h3>Pra Sempre</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="metadata" poster="v/t2.jpg" src="v/t2.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t3"><h3>Como É Grande o Meu Amor</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="metadata" poster="v/t3.jpg" src="v/t3.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t4"><h3>Aconchego</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="metadata" poster="v/t4.jpg" src="v/t4.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t5"><h3>Faltando um Pedaço</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="metadata" poster="v/t5.jpg" src="v/t5.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t6"><h3>Can&#39;t Help Falling in Love</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="metadata" poster="v/t6.jpg" src="v/t6.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t7"><h3>Ave Maria (Gounod)</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="metadata" poster="v/t7.jpg" src="v/t7.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
+<section class="track" id="t8"><h3>Ave Maria (Schubert)</h3><span class="d">0:45</span><div class="frame"><video controls playsinline webkit-playsinline preload="metadata" poster="v/t8.jpg" src="v/t8.mp4"></video><div class="cover"><span class="pbtn"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="lbl">Tocar com som</span></div></div></section>
   </div>
 </main>
 
@@ -227,7 +227,6 @@ function start(t){
 }
 tracks.forEach((t,i)=>{
   const v=t.querySelector("video");
-  v.controls=false;
   t.querySelector(".cover").addEventListener("click",()=>start(t));
   v.addEventListener("play",()=>stopOthers(v));
   v.addEventListener("ended",()=>{if(auto&&tracks[i+1]){const nx=tracks[i+1];goTo(nx);start(nx)}});
